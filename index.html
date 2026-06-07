@@ -1,0 +1,3164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="离线教学演示：展示企业在没有数据智能分析系统和使用系统后的工作方式变化。"
+    />
+    <title>中交一公局 AI 经营分析教学演示</title>
+    <style>
+:root {
+  font-family:
+    "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  color: #18212f;
+  background: #eef1f5;
+  font-synthesis: none;
+  --navy: #101c2d;
+  --navy-2: #17263a;
+  --blue: #1769e0;
+  --blue-soft: #eaf2ff;
+  --green: #16805d;
+  --green-soft: #e8f6f0;
+  --red: #c84343;
+  --red-soft: #fff0ef;
+  --amber: #b86b12;
+  --amber-soft: #fff5e5;
+  --line: #dce2e9;
+  --muted: #667085;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #eef1f5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) auto minmax(150px, 1fr);
+  align-items: center;
+  padding: 0 28px;
+  color: #fff;
+  background: var(--navy);
+  border-bottom: 1px solid #26374e;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 800;
+  border-radius: 4px;
+}
+
+.brand-block strong,
+.brand-block span {
+  display: block;
+}
+
+.brand-block strong {
+  font-size: 16px;
+}
+
+.brand-block span {
+  margin-top: 3px;
+  color: #aab7ca;
+  font-size: 12px;
+}
+
+.main-nav {
+  align-self: stretch;
+  display: flex;
+  align-items: stretch;
+}
+
+.nav-item {
+  min-width: 100px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: #b7c2d2;
+  background: transparent;
+}
+
+.nav-item:hover,
+.nav-item.is-active {
+  color: #fff;
+  background: #17263a;
+}
+
+.nav-item.is-active {
+  border-bottom-color: #4f91ff;
+}
+
+.status-block {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c8d2df;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #36c98f;
+  box-shadow: 0 0 0 3px rgba(54, 201, 143, 0.14);
+}
+
+main {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.view {
+  display: none;
+  padding: 30px;
+}
+
+.view.is-active {
+  display: block;
+}
+
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.compact-heading {
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.heading-note {
+  max-width: 780px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.primary-action,
+.send-button {
+  border: 1px solid #0f5fcf;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--blue);
+  font-weight: 700;
+}
+
+.primary-action {
+  min-height: 40px;
+  padding: 0 17px;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.workflow-panel,
+.data-route,
+.metric-toolbar,
+.table-shell,
+.chat-workspace,
+.assistant-sidebar,
+.trace-panel,
+.dashboard-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.workflow-panel {
+  overflow: hidden;
+}
+
+.panel-heading {
+  min-height: 112px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-heading p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.step-tag {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.step-tag.muted {
+  color: #5c6675;
+  background: #edf0f3;
+}
+
+.step-tag.positive {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.workflow-list {
+  margin: 0;
+  padding: 8px 24px;
+  list-style: none;
+}
+
+.workflow-list li {
+  min-height: 88px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.workflow-list li:last-child {
+  border-bottom: 0;
+}
+
+.workflow-list li > span {
+  color: #9aa4b2;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.workflow-list strong {
+  font-size: 15px;
+}
+
+.workflow-list p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.workflow-list b {
+  color: #7d8795;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.outcome-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.outcome-strip strong {
+  margin-right: 8px;
+}
+
+.outcome-strip span {
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.outcome-strip.negative {
+  background: #fff8f7;
+}
+
+.outcome-strip.negative span {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.outcome-strip.positive {
+  background: #f5fbf8;
+}
+
+.outcome-strip.positive span {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.data-route {
+  margin-top: 20px;
+  padding: 24px;
+}
+
+.section-title h2 {
+  margin-bottom: 18px;
+}
+
+.route-track {
+  display: grid;
+  grid-template-columns: repeat(7, auto);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.route-track div {
+  min-width: 150px;
+  padding: 15px 18px;
+  border-left: 3px solid var(--blue);
+  background: #f6f8fb;
+}
+
+.route-track b,
+.route-track span {
+  display: block;
+}
+
+.route-track span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.route-track i {
+  color: #93a0b1;
+  font-style: normal;
+  font-size: 21px;
+}
+
+.metric-toolbar {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 16px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sync-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sync-summary strong {
+  color: #263345;
+}
+
+.search-box {
+  width: min(340px, 100%);
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #8a94a2;
+  background: #fff;
+}
+
+.search-box input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+}
+
+.table-shell {
+  overflow: auto;
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.process-filter {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 8px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-right: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.process-filter-item {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #dce3eb;
+  border-radius: 4px;
+  color: #48566a;
+  background: #fff;
+  font-size: 12px;
+}
+
+.process-filter-item:hover {
+  color: var(--blue);
+  border-color: #9bbcf0;
+}
+
+.process-filter-item.is-active {
+  color: #fff;
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.process-filter-item b {
+  min-width: 24px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-align: center;
+  color: #607086;
+  background: #edf1f6;
+  font-size: 11px;
+}
+
+.process-filter-item.is-active b {
+  color: #1459b8;
+  background: #fff;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  padding: 13px 14px;
+  text-align: left;
+  color: #5d6877;
+  background: #f5f7fa;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #edf0f4;
+  line-height: 1.5;
+}
+
+.data-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.domain-chip,
+.process-chip,
+.status-chip,
+.risk-chip {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.domain-chip {
+  color: #2766ac;
+  background: var(--blue-soft);
+}
+
+.process-chip {
+  color: #5c4c9a;
+  background: #f0edff;
+}
+
+.status-chip {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.assistant-layout {
+  min-height: calc(100vh - 130px);
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr) 260px;
+  gap: 16px;
+}
+
+.assistant-sidebar,
+.trace-panel {
+  padding: 20px;
+}
+
+.assistant-sidebar h1 {
+  margin-bottom: 8px;
+  font-size: 25px;
+}
+
+.assistant-sidebar > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.assistant-profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px 10px;
+  margin: 20px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.assistant-profile span {
+  color: var(--muted);
+}
+
+.assistant-profile strong {
+  text-align: right;
+}
+
+.example-list {
+  display: grid;
+  gap: 7px;
+}
+
+.example-list > span {
+  margin-bottom: 3px;
+  color: #536071;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.example-list button {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: left;
+  color: #3b4859;
+  background: #fff;
+  font-size: 12px;
+}
+
+.example-list button:hover {
+  color: var(--blue);
+  border-color: #9fc1f4;
+  background: #f6faff;
+}
+
+.chat-workspace {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 58px minmax(360px, 1fr) auto;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-header strong,
+.chat-header span {
+  display: block;
+}
+
+.chat-header span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.icon-button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #687486;
+  background: #fff;
+  font-size: 22px;
+}
+
+.chat-stream {
+  overflow: auto;
+  padding: 20px;
+  background: #f7f8fa;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.message-body {
+  max-width: 92%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+}
+
+.user-message .message-body {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.message-body p {
+  margin: 5px 0 0;
+  line-height: 1.7;
+}
+
+.processing-message .message-body {
+  width: min(720px, 92%);
+}
+
+.processing-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.processing-heading strong,
+.processing-heading span {
+  display: block;
+}
+
+.processing-heading > div > span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.thinking-indicator {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+}
+
+.thinking-indicator i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: thinking-pulse 1.1s infinite ease-in-out;
+}
+
+.thinking-indicator i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.thinking-indicator i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes thinking-pulse {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.processing-stages {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.processing-stage {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-left: 2px solid transparent;
+  transition:
+    background 180ms ease,
+    opacity 180ms ease,
+    border-color 180ms ease;
+}
+
+.processing-stage.is-waiting {
+  opacity: 0.38;
+}
+
+.processing-stage.is-running {
+  border-left-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.processing-stage.is-done {
+  opacity: 0.72;
+}
+
+.stage-state {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cbd4df;
+  border-radius: 50%;
+  color: #718096;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.processing-stage.is-running .stage-state {
+  color: #fff;
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.processing-stage.is-done .stage-state {
+  color: #fff;
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.processing-stage strong {
+  font-size: 13px;
+}
+
+.processing-stage p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.answer-header {
+  margin-bottom: 14px;
+}
+
+.answer-header h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.answer-header p {
+  color: #596577;
+}
+
+.answer-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.answer-card {
+  min-height: 70px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: #fafbfc;
+}
+
+.answer-card span,
+.answer-card strong {
+  display: block;
+}
+
+.answer-card span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.answer-card strong {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.answer-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+}
+
+.answer-table {
+  min-width: 580px;
+}
+
+.answer-table th,
+.answer-table td {
+  padding: 9px 10px;
+}
+
+.insight-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: #445165;
+  line-height: 1.7;
+}
+
+.report-sections {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.report-section {
+  padding: 11px 13px;
+  border-left: 3px solid var(--blue);
+  background: #f7f9fc;
+}
+
+.report-section strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.report-section p {
+  margin: 0;
+  color: #556174;
+}
+
+.answer-source {
+  margin-top: 12px;
+  color: #7b8695;
+  font-size: 11px;
+}
+
+.question-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.question-form textarea {
+  min-height: 54px;
+  max-height: 120px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid #cfd6df;
+  border-radius: 4px;
+  outline: none;
+  line-height: 1.5;
+}
+
+.question-form textarea:focus {
+  border-color: #70a4eb;
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.1);
+}
+
+.send-button {
+  min-height: 54px;
+}
+
+.send-button:disabled,
+.question-form textarea:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.trace-heading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.trace-heading span,
+.trace-heading strong {
+  display: block;
+}
+
+.trace-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.trace-heading strong {
+  margin-top: 5px;
+}
+
+.trace-panel ol {
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trace-panel li {
+  position: relative;
+  min-height: 42px;
+  padding: 2px 0 16px 30px;
+  color: #4b586a;
+  font-size: 13px;
+}
+
+.trace-panel li::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #c8d0da;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.trace-panel li::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: 8px;
+  width: 1px;
+  background: #d8dee6;
+}
+
+.trace-panel li:last-child::after {
+  display: none;
+}
+
+.trace-panel li.is-done::before {
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+.trace-panel li.is-running {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.trace-panel li.is-running::before {
+  border-color: var(--blue);
+  background: var(--blue);
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    0 0 0 4px rgba(23, 105, 224, 0.12);
+}
+
+.trace-note {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.dashboard-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-filter select {
+  min-width: 130px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-item {
+  min-height: 104px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid #7a8798;
+  border-radius: 5px;
+}
+
+.kpi-item.positive {
+  border-top-color: var(--green);
+}
+
+.kpi-item.warning {
+  border-top-color: var(--amber);
+}
+
+.kpi-item.negative {
+  border-top-color: var(--red);
+}
+
+.kpi-item span,
+.kpi-item strong {
+  display: block;
+}
+
+.kpi-item span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.kpi-item strong {
+  margin-top: 12px;
+  font-size: 25px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+}
+
+.dashboard-section {
+  min-width: 0;
+  padding: 18px;
+}
+
+.dashboard-section h2 {
+  font-size: 17px;
+}
+
+.bar-list {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(115px, 1fr) minmax(160px, 3fr) 58px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.bar-track {
+  height: 12px;
+  overflow: hidden;
+  background: #edf1f5;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--blue);
+}
+
+.bar-fill.warning {
+  background: var(--amber);
+}
+
+.bar-fill.negative {
+  background: var(--red);
+}
+
+.risk-chip.high {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.risk-chip.medium {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.risk-chip.low {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+@media (max-width: 1120px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .main-nav {
+    order: 3;
+    grid-column: 1 / -1;
+    min-height: 48px;
+  }
+
+  .topbar {
+    padding-top: 10px;
+  }
+
+  .assistant-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .trace-panel {
+    display: none;
+  }
+
+  .route-track {
+    grid-template-columns: 1fr;
+  }
+
+  .route-track i {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .process-filter {
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    padding: 10px 14px 0;
+  }
+
+  .status-block {
+    display: none;
+  }
+
+  .main-nav {
+    overflow-x: auto;
+  }
+
+  .nav-item {
+    min-width: 88px;
+  }
+
+  .view {
+    padding: 18px 14px;
+  }
+
+  .page-heading,
+  .metric-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .comparison-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assistant-layout {
+    display: block;
+  }
+
+  .assistant-sidebar {
+    margin-bottom: 12px;
+  }
+
+  .assistant-profile,
+  .example-list {
+    display: none;
+  }
+
+  .chat-workspace {
+    min-height: 70vh;
+  }
+
+  .answer-cards,
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .question-form {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-list li {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .workflow-list li b {
+    grid-column: 2;
+  }
+
+  .bar-row {
+    grid-template-columns: 95px minmax(110px, 1fr) 48px;
+  }
+
+  .process-filter {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark">AI</div>
+          <div>
+            <strong>数智经营教学台</strong>
+            <span>中交一公局案例 · 离线模拟</span>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="主要视图">
+          <button class="nav-item is-active" data-view="comparison">前后对比</button>
+          <button class="nav-item" data-view="metrics">指标资源</button>
+          <button class="nav-item" data-view="assistant">分析助手</button>
+          <button class="nav-item" data-view="dashboard">经营驾驶舱</button>
+        </nav>
+        <div class="status-block">
+          <span class="status-dot"></span>
+          离线可用
+        </div>
+      </header>
+
+      <main>
+        <section class="view is-active" id="view-comparison">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">教学场景 01</p>
+              <h1>同一个经营问题，企业的处理方式发生了什么变化？</h1>
+            </div>
+            <button class="primary-action" data-jump="assistant">进入分析助手</button>
+          </div>
+
+          <div class="comparison-grid">
+            <article class="workflow-panel before-panel">
+              <div class="panel-heading">
+                <span class="step-tag muted">使用前</span>
+                <div>
+                  <h2>靠人找数、对数、写报告</h2>
+                  <p>示例问题：为什么华东区域产值完成率下降？</p>
+                </div>
+              </div>
+              <ol class="workflow-list">
+                <li>
+                  <span>01</span>
+                  <div><strong>业务提出需求</strong><p>经营部门把问题发给数据或信息化部门。</p></div>
+                  <b>0.5 天</b>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div><strong>多个系统分别导数</strong><p>从项目、计划、成本、质量系统导出 Excel。</p></div>
+                  <b>1 天</b>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div><strong>人工核对项目和口径</strong><p>处理项目编码不一致、指标算法不同等问题。</p></div>
+                  <b>1 天</b>
+                </li>
+                <li>
+                  <span>04</span>
+                  <div><strong>制作图表并讨论原因</strong><p>分析结果依赖人员经验，难以重复验证。</p></div>
+                  <b>1 天</b>
+                </li>
+              </ol>
+              <div class="outcome-strip negative">
+                <strong>典型结果</strong>
+                <span>3-5 天</span>
+                <span>口径容易不一致</span>
+                <span>只能回答一次</span>
+              </div>
+            </article>
+
+            <article class="workflow-panel after-panel">
+              <div class="panel-heading">
+                <span class="step-tag positive">使用后</span>
+                <div>
+                  <h2>统一指标，直接提问，自动追因</h2>
+                  <p>同样的问题，由分析助手自动完成数据调用和解释。</p>
+                </div>
+              </div>
+              <ol class="workflow-list">
+                <li>
+                  <span>01</span>
+                  <div><strong>输入自然语言问题</strong><p>不需要知道表名、字段名或 SQL。</p></div>
+                  <b>10 秒</b>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div><strong>识别指标、区域和时间</strong><p>把业务语言转换成统一指标查询。</p></div>
+                  <b>自动</b>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div><strong>按项目下钻并检查风险</strong><p>关联计划、产值、成本、回款和质量数据。</p></div>
+                  <b>自动</b>
+                </li>
+                <li>
+                  <span>04</span>
+                  <div><strong>形成结论和处理建议</strong><p>结果带指标口径、数据范围和分析步骤。</p></div>
+                  <b>1-2 分钟</b>
+                </li>
+              </ol>
+              <div class="outcome-strip positive">
+                <strong>教学目标</strong>
+                <span>分钟级响应</span>
+                <span>统一指标口径</span>
+                <span>可以继续追问</span>
+              </div>
+            </article>
+          </div>
+
+          <section class="data-route">
+            <div class="section-title">
+              <p class="eyebrow">背后的软件工作流</p>
+              <h2>AI 不是直接进入数据库，而是沿着可信数据链路工作</h2>
+            </div>
+            <div class="route-track" aria-label="数据处理流程">
+              <div><b>业务系统</b><span>项目、合同、成本、回款</span></div>
+              <i>→</i>
+              <div><b>统一指标</b><span>公式、口径、项目编码</span></div>
+              <i>→</i>
+              <div><b>指标资源</b><span>同步给分析助手使用</span></div>
+              <i>→</i>
+              <div><b>分析助手</b><span>问数、归因、报告</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-metrics">
+          <div class="page-heading compact-heading">
+            <div>
+              <p class="eyebrow">教学场景 02</p>
+              <h1>第一步：同步并管理统一指标资源</h1>
+              <p class="heading-note">这里模拟参考图片中的指标资源页面。分析助手只能使用已经确认并同步的指标。</p>
+            </div>
+            <button class="primary-action" id="sync-metrics" title="重新同步指标资源">↻ 立即同步</button>
+          </div>
+
+          <div class="metric-toolbar">
+            <div class="sync-summary">
+              <span class="status-dot"></span>
+              <strong id="sync-state">49 个指标已同步</strong>
+              <span>最近同步：今天 09:30</span>
+            </div>
+            <label class="search-box">
+              <span>搜索</span>
+              <input id="metric-search" type="search" placeholder="搜索指标、流程、口径或维度" />
+            </label>
+          </div>
+
+          <div class="process-filter" id="process-filter" aria-label="业务流程筛选"></div>
+
+          <div class="table-shell">
+            <table class="data-table metric-table">
+              <thead>
+                <tr>
+                  <th>指标名称</th>
+                  <th>所属流程</th>
+                  <th>业务领域</th>
+                  <th>业务口径</th>
+                  <th>单位</th>
+                  <th>分析维度</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="metric-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="view-assistant">
+          <div class="assistant-layout">
+            <aside class="assistant-sidebar">
+              <p class="eyebrow">教学场景 03</p>
+              <h1>经营分析助手</h1>
+              <p>支持自由表达，但只回答内置模拟数据范围内的问题。</p>
+              <div class="assistant-profile">
+                <span>分析范围</span><strong>4 个区域 · 12 个项目</strong>
+                <span>数据期间</span><strong>2024Q3 - 2026Q2</strong>
+                <span>可用指标</span><strong>49 个统一指标</strong>
+              </div>
+              <div class="example-list">
+                <span>可以这样问</span>
+                <button data-question="华东区域本季度产值完成率最低的项目有哪些？">华东哪些项目产值最低？</button>
+                <button data-question="为什么本季度华东区域产值完成率下降？">为什么华东产值下降？</button>
+                <button data-question="哪些项目同时存在回款逾期和法务风险？">找出双重风险项目</button>
+                <button data-question="生成华东区域本季度经营分析报告">生成区域经营报告</button>
+                <button data-question="产值完成率是怎么算的？">解释指标口径</button>
+              </div>
+            </aside>
+
+            <section class="chat-workspace">
+              <div class="chat-header">
+                <div>
+                  <strong>智能分析对话</strong>
+                  <span>离线规则引擎 · 无需联网</span>
+                </div>
+                <button class="icon-button" id="clear-chat" title="清空对话">×</button>
+              </div>
+
+              <div class="chat-stream" id="chat-stream">
+                <div class="message assistant-message">
+                  <div class="avatar">AI</div>
+                  <div class="message-body">
+                    <strong>经营分析助手</strong>
+                    <p>你可以自由提问。我会识别区域、项目、指标、阈值以及查数、排名、归因或报告等意图。</p>
+                  </div>
+                </div>
+              </div>
+
+              <form class="question-form" id="question-form">
+                <textarea
+                  id="question-input"
+                  rows="2"
+                  placeholder="例如：列出产值完成率低于 80% 的项目，并说明风险"
+                ></textarea>
+                <button type="submit" class="send-button">发送</button>
+              </form>
+            </section>
+
+            <aside class="trace-panel">
+              <div class="trace-heading">
+                <span>系统如何处理</span>
+                <strong id="intent-label">等待提问</strong>
+              </div>
+              <ol id="trace-list">
+                <li class="is-pending">识别用户问题</li>
+                <li class="is-pending">调用统一指标</li>
+                <li class="is-pending">返回分析结果</li>
+              </ol>
+              <div class="trace-note">
+                <strong>教学说明</strong>
+                <p>本页面用离线规则模拟智能体流程。真实系统可替换为大模型和企业指标平台。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-dashboard">
+          <div class="page-heading compact-heading">
+            <div>
+              <p class="eyebrow">教学场景 04</p>
+              <h1>经营驾驶舱：同一套指标同时服务 BI 和 AI</h1>
+            </div>
+            <div class="dashboard-filter">
+              <label for="dashboard-region">区域</label>
+              <select id="dashboard-region">
+                <option value="">全部区域</option>
+                <option>华东</option>
+                <option>华南</option>
+                <option>华北</option>
+                <option>西部</option>
+              </select>
+            </div>
+          </div>
+          <div id="dashboard-content"></div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+"use strict";
+
+const quarters = [
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4",
+  "2026Q1",
+  "2026Q2",
+];
+
+const metricCatalog = [
+  {
+    key: "newContractAmount",
+    name: "新签合同额",
+    domain: "市场合同",
+    formula: "统计期内已生效合同金额之和",
+    unit: "亿元",
+    dimensions: "区域、分公司、项目、客户",
+  },
+  {
+    key: "contractTargetRate",
+    name: "合同目标完成率",
+    domain: "市场合同",
+    formula: "新签合同额 ÷ 合同目标",
+    unit: "%",
+    dimensions: "区域、分公司、项目",
+  },
+  {
+    key: "contractGrowthRate",
+    name: "合同同比增长率",
+    domain: "市场合同",
+    formula: "（本期新签合同额－上年同期）÷ 上年同期",
+    unit: "%",
+    dimensions: "区域、分公司",
+  },
+  {
+    key: "plannedOutput",
+    name: "计划产值",
+    domain: "项目进度",
+    formula: "统计期内批准的计划产值之和",
+    unit: "亿元",
+    dimensions: "区域、项目、季度",
+  },
+  {
+    key: "actualOutput",
+    name: "实际产值",
+    domain: "项目进度",
+    formula: "统计期内已确认完成产值之和",
+    unit: "亿元",
+    dimensions: "区域、项目、季度",
+  },
+  {
+    key: "outputCompletionRate",
+    name: "产值完成率",
+    domain: "项目进度",
+    formula: "实际产值 ÷ 计划产值",
+    unit: "%",
+    dimensions: "区域、分公司、项目、施工阶段",
+  },
+  {
+    key: "progressDeviationRate",
+    name: "进度偏差率",
+    domain: "项目进度",
+    formula: "（实际进度－计划进度）÷ 计划进度",
+    unit: "%",
+    dimensions: "区域、项目、施工阶段",
+  },
+  {
+    key: "budgetCost",
+    name: "预算成本",
+    domain: "成本效益",
+    formula: "统计期内批准的预算成本",
+    unit: "亿元",
+    dimensions: "区域、项目、成本类型",
+  },
+  {
+    key: "actualCost",
+    name: "实际成本",
+    domain: "成本效益",
+    formula: "统计期内已确认实际成本",
+    unit: "亿元",
+    dimensions: "区域、项目、成本类型",
+  },
+  {
+    key: "costDeviationRate",
+    name: "成本偏差率",
+    domain: "成本效益",
+    formula: "（实际成本－预算成本）÷ 预算成本",
+    unit: "%",
+    dimensions: "区域、项目、成本类型",
+  },
+  {
+    key: "profitMargin",
+    name: "项目利润率",
+    domain: "成本效益",
+    formula: "（实际产值－实际成本）÷ 实际产值",
+    unit: "%",
+    dimensions: "区域、项目",
+  },
+  {
+    key: "receivableAmount",
+    name: "应收金额",
+    domain: "资金回款",
+    formula: "统计期末应收账款余额",
+    unit: "亿元",
+    dimensions: "区域、项目、客户",
+  },
+  {
+    key: "collectionAmount",
+    name: "实际回款",
+    domain: "资金回款",
+    formula: "统计期内实际到账金额",
+    unit: "亿元",
+    dimensions: "区域、项目、客户",
+  },
+  {
+    key: "collectionRate",
+    name: "回款完成率",
+    domain: "资金回款",
+    formula: "实际回款 ÷ 计划回款",
+    unit: "%",
+    dimensions: "区域、项目、客户",
+  },
+  {
+    key: "overdueReceivable",
+    name: "逾期应收金额",
+    domain: "资金回款",
+    formula: "超过约定回款日期仍未到账的应收金额",
+    unit: "亿元",
+    dimensions: "区域、项目、客户、账龄",
+  },
+  {
+    key: "qualityIssueCount",
+    name: "质量问题数",
+    domain: "风险管理",
+    formula: "统计期内未关闭质量问题数量",
+    unit: "个",
+    dimensions: "区域、项目、问题等级",
+  },
+  {
+    key: "safetyHazardCount",
+    name: "安全隐患数",
+    domain: "风险管理",
+    formula: "统计期内未关闭安全隐患数量",
+    unit: "个",
+    dimensions: "区域、项目、隐患等级",
+  },
+  {
+    key: "legalRiskCount",
+    name: "法务风险数",
+    domain: "风险管理",
+    formula: "进行中或高风险法务事项数量",
+    unit: "项",
+    dimensions: "区域、项目、风险类型",
+  },
+  {
+    key: "riskLevel",
+    name: "综合风险等级",
+    domain: "风险管理",
+    formula: "进度、成本、回款、质量、安全和法务风险综合判断",
+    unit: "级",
+    dimensions: "区域、项目",
+  },
+  {
+    key: "opportunityCount",
+    name: "市场机会数量",
+    domain: "市场开发",
+    process: "01 市场开发",
+    formula: "统计期内进入跟踪状态的市场机会数量",
+    unit: "个",
+    dimensions: "区域、客户、业务类型",
+  },
+  {
+    key: "opportunityAmount",
+    name: "市场机会金额",
+    domain: "市场开发",
+    process: "01 市场开发",
+    formula: "统计期内有效市场机会预计金额之和",
+    unit: "亿元",
+    dimensions: "区域、客户、业务类型",
+  },
+  {
+    key: "bidCount",
+    name: "投标项目数",
+    domain: "市场开发",
+    process: "01 市场开发",
+    formula: "统计期内正式参与投标的项目数量",
+    unit: "个",
+    dimensions: "区域、分公司、业务类型",
+  },
+  {
+    key: "bidWinRate",
+    name: "投标中标率",
+    domain: "市场开发",
+    process: "01 市场开发",
+    formula: "中标项目数 ÷ 投标项目数",
+    unit: "%",
+    dimensions: "区域、分公司、业务类型",
+  },
+  {
+    key: "keyCustomerCoverage",
+    name: "重点客户覆盖率",
+    domain: "市场开发",
+    process: "01 市场开发",
+    formula: "已建立业务联系的重点客户数 ÷ 重点客户总数",
+    unit: "%",
+    dimensions: "区域、客户等级",
+  },
+  {
+    key: "effectiveContractCount",
+    name: "生效合同数量",
+    domain: "合同履约",
+    process: "02 合同签约",
+    formula: "统计期内审批完成并正式生效的合同数量",
+    unit: "个",
+    dimensions: "区域、分公司、合同类型",
+  },
+  {
+    key: "averageContractAmount",
+    name: "平均合同金额",
+    domain: "合同履约",
+    process: "02 合同签约",
+    formula: "生效合同金额 ÷ 生效合同数量",
+    unit: "亿元",
+    dimensions: "区域、分公司、合同类型",
+  },
+  {
+    key: "contractChangeAmount",
+    name: "合同变更金额",
+    domain: "合同履约",
+    process: "02 合同签约",
+    formula: "统计期内已审批合同变更金额之和",
+    unit: "亿元",
+    dimensions: "区域、项目、变更类型",
+  },
+  {
+    key: "contractExecutionRate",
+    name: "合同履约率",
+    domain: "合同履约",
+    process: "02 合同签约",
+    formula: "按计划履约合同数 ÷ 应履约合同数",
+    unit: "%",
+    dimensions: "区域、项目、合同类型",
+  },
+  {
+    key: "projectStartRate",
+    name: "项目按期开工率",
+    domain: "项目策划",
+    process: "03 项目启动",
+    formula: "按计划日期开工项目数 ÷ 应开工项目数",
+    unit: "%",
+    dimensions: "区域、分公司、项目类型",
+  },
+  {
+    key: "planApprovalRate",
+    name: "项目策划审批完成率",
+    domain: "项目策划",
+    process: "03 项目启动",
+    formula: "已审批项目策划数 ÷ 应审批项目策划数",
+    unit: "%",
+    dimensions: "区域、项目、审批状态",
+  },
+  {
+    key: "milestoneCompletionRate",
+    name: "里程碑按期完成率",
+    domain: "项目进度",
+    process: "04 项目实施",
+    formula: "按期完成里程碑数 ÷ 应完成里程碑数",
+    unit: "%",
+    dimensions: "区域、项目、施工阶段",
+  },
+  {
+    key: "delayedMilestoneCount",
+    name: "延期里程碑数量",
+    domain: "项目进度",
+    process: "04 项目实施",
+    formula: "超过计划完成日期的未完成里程碑数量",
+    unit: "个",
+    dimensions: "区域、项目、施工阶段",
+  },
+  {
+    key: "designChangeCount",
+    name: "设计变更数量",
+    domain: "项目进度",
+    process: "04 项目实施",
+    formula: "统计期内已登记设计变更事项数量",
+    unit: "项",
+    dimensions: "区域、项目、变更类型",
+  },
+  {
+    key: "materialArrivalRate",
+    name: "关键材料按时到场率",
+    domain: "物资供应",
+    process: "04 项目实施",
+    formula: "按计划到场批次 ÷ 应到场批次",
+    unit: "%",
+    dimensions: "区域、项目、材料类别",
+  },
+  {
+    key: "subcontractSettlementRate",
+    name: "分包结算完成率",
+    domain: "成本效益",
+    process: "05 成本结算",
+    formula: "已完成结算分包金额 ÷ 应结算分包金额",
+    unit: "%",
+    dimensions: "区域、项目、分包单位",
+  },
+  {
+    key: "materialCostDeviation",
+    name: "材料成本偏差率",
+    domain: "成本效益",
+    process: "05 成本结算",
+    formula: "（实际材料成本－预算材料成本）÷ 预算材料成本",
+    unit: "%",
+    dimensions: "区域、项目、材料类别",
+  },
+  {
+    key: "laborCostDeviation",
+    name: "人工成本偏差率",
+    domain: "成本效益",
+    process: "05 成本结算",
+    formula: "（实际人工成本－预算人工成本）÷ 预算人工成本",
+    unit: "%",
+    dimensions: "区域、项目、作业类型",
+  },
+  {
+    key: "invoiceCompletionRate",
+    name: "开票完成率",
+    domain: "资金回款",
+    process: "06 资金回款",
+    formula: "已开票金额 ÷ 应开票金额",
+    unit: "%",
+    dimensions: "区域、项目、客户",
+  },
+  {
+    key: "overdueCustomerCount",
+    name: "逾期客户数量",
+    domain: "资金回款",
+    process: "06 资金回款",
+    formula: "存在逾期应收余额的客户数量",
+    unit: "个",
+    dimensions: "区域、客户、账龄",
+  },
+  {
+    key: "averageCollectionDays",
+    name: "平均回款天数",
+    domain: "资金回款",
+    process: "06 资金回款",
+    formula: "各笔应收从确认到到账的平均天数",
+    unit: "天",
+    dimensions: "区域、项目、客户",
+  },
+  {
+    key: "qualityClosureRate",
+    name: "质量问题关闭率",
+    domain: "质量安全",
+    process: "07 质量安全",
+    formula: "已关闭质量问题数 ÷ 质量问题总数",
+    unit: "%",
+    dimensions: "区域、项目、问题等级",
+  },
+  {
+    key: "safetyClosureRate",
+    name: "安全隐患整改率",
+    domain: "质量安全",
+    process: "07 质量安全",
+    formula: "已整改安全隐患数 ÷ 安全隐患总数",
+    unit: "%",
+    dimensions: "区域、项目、隐患等级",
+  },
+  {
+    key: "majorIncidentCount",
+    name: "重大事件数量",
+    domain: "质量安全",
+    process: "07 质量安全",
+    formula: "统计期内重大质量或安全事件数量",
+    unit: "件",
+    dimensions: "区域、项目、事件类型",
+  },
+  {
+    key: "litigationAmount",
+    name: "涉诉金额",
+    domain: "法务风控",
+    process: "08 法务风控",
+    formula: "进行中诉讼和仲裁事项涉及金额之和",
+    unit: "亿元",
+    dimensions: "区域、项目、案件类型",
+  },
+  {
+    key: "highRiskContractCount",
+    name: "高风险合同数量",
+    domain: "法务风控",
+    process: "08 法务风控",
+    formula: "风险等级为高的有效合同数量",
+    unit: "个",
+    dimensions: "区域、项目、风险类型",
+  },
+  {
+    key: "riskClosureRate",
+    name: "风险事项关闭率",
+    domain: "法务风控",
+    process: "08 法务风控",
+    formula: "已关闭风险事项数 ÷ 风险事项总数",
+    unit: "%",
+    dimensions: "区域、项目、风险类型",
+  },
+  {
+    key: "completionAcceptanceRate",
+    name: "竣工验收完成率",
+    domain: "项目收尾",
+    process: "09 项目收尾",
+    formula: "已完成竣工验收项目数 ÷ 应验收项目数",
+    unit: "%",
+    dimensions: "区域、分公司、项目",
+  },
+  {
+    key: "finalSettlementRate",
+    name: "完工结算完成率",
+    domain: "项目收尾",
+    process: "09 项目收尾",
+    formula: "已完成最终结算项目数 ÷ 已完工项目数",
+    unit: "%",
+    dimensions: "区域、分公司、项目",
+  },
+  {
+    key: "archiveCompletionRate",
+    name: "项目档案归档率",
+    domain: "项目收尾",
+    process: "09 项目收尾",
+    formula: "已完成归档项目数 ÷ 应归档项目数",
+    unit: "%",
+    dimensions: "区域、项目、档案类型",
+  },
+];
+
+const defaultProcessByDomain = {
+  市场合同: "02 合同签约",
+  项目进度: "04 项目实施",
+  成本效益: "05 成本结算",
+  资金回款: "06 资金回款",
+  风险管理: "08 法务风控",
+};
+
+metricCatalog.forEach((metric) => {
+  metric.process ||= defaultProcessByDomain[metric.domain] || "其他";
+});
+
+const projectSeeds = [
+  ["华东", "一公司", "东海大桥改扩建", 8.8, 0.66, 0.08, 0.61, 1.12, 6, 3, 1],
+  ["华东", "二公司", "临港快速路", 7.2, 0.74, 0.04, 0.73, 0.72, 3, 2, 1],
+  ["华东", "三公司", "沪宁智慧高速", 9.6, 0.91, -0.02, 0.88, 0.18, 1, 1, 0],
+  ["华南", "四公司", "湾区跨江通道", 10.4, 0.86, 0.01, 0.82, 0.34, 2, 1, 0],
+  ["华南", "五公司", "南海港区工程", 6.9, 0.79, 0.06, 0.68, 0.88, 4, 2, 1],
+  ["华南", "六公司", "珠西物流枢纽", 5.8, 0.95, -0.03, 0.93, 0.12, 1, 0, 0],
+  ["华北", "七公司", "雄安综合管廊", 8.1, 0.88, 0.02, 0.84, 0.26, 2, 1, 0],
+  ["华北", "八公司", "京北生态公路", 4.9, 0.71, 0.09, 0.64, 0.76, 5, 4, 1],
+  ["华北", "九公司", "津滨快速化改造", 7.7, 0.93, -0.01, 0.91, 0.16, 1, 1, 0],
+  ["西部", "十公司", "川藏交通提升", 11.2, 0.77, 0.07, 0.69, 1.04, 5, 3, 2],
+  ["西部", "十一公司", "成渝扩容工程", 9.1, 0.89, 0.01, 0.86, 0.31, 2, 1, 0],
+  ["西部", "十二公司", "西北风沙治理路", 5.6, 0.83, 0.03, 0.78, 0.42, 3, 2, 0],
+];
+
+const projects = projectSeeds.map((seed, index) => {
+  const [
+    region,
+    company,
+    name,
+    plannedOutput,
+    outputRate,
+    costDeviation,
+    collectionRate,
+    overdueReceivable,
+    qualityIssueCount,
+    safetyHazardCount,
+    legalRiskCount,
+  ] = seed;
+  const actualOutput = plannedOutput * outputRate;
+  const budgetCost = actualOutput * (0.78 + (index % 3) * 0.025);
+  const actualCost = budgetCost * (1 + costDeviation);
+  const receivableAmount = actualOutput * (0.42 + (index % 2) * 0.07);
+  const collectionAmount = receivableAmount * collectionRate;
+  const newContractAmount = 3.8 + index * 0.46 + (index % 3) * 0.8;
+  const contractTarget = newContractAmount / (0.82 + (index % 4) * 0.06);
+  const previousRate = Math.min(
+    0.98,
+    outputRate + (index % 4 === 2 ? -0.02 : 0.06 + (index % 3) * 0.025),
+  );
+
+  const history = quarters.map((quarter, quarterIndex) => {
+    const distance = quarters.length - 1 - quarterIndex;
+    const rate =
+      outputRate +
+      (previousRate - outputRate) * Math.min(1, distance) +
+      Math.sin((index + 1) * (quarterIndex + 2)) * 0.018;
+    return {
+      quarter,
+      plannedOutput: Number((plannedOutput * (0.72 + quarterIndex * 0.04)).toFixed(2)),
+      outputCompletionRate: Number((Math.max(0.56, Math.min(1.02, rate)) * 100).toFixed(1)),
+    };
+  });
+
+  return {
+    id: `P${String(index + 1).padStart(3, "0")}`,
+    region,
+    company,
+    name,
+    manager: `项目经理${String.fromCharCode(65 + index)}`,
+    stage: ["桥梁施工", "路基施工", "机电安装", "交工准备"][index % 4],
+    newContractAmount: Number(newContractAmount.toFixed(2)),
+    contractTargetRate: Number(((newContractAmount / contractTarget) * 100).toFixed(1)),
+    contractGrowthRate: Number((-5 + (index % 6) * 4.6).toFixed(1)),
+    plannedOutput,
+    actualOutput: Number(actualOutput.toFixed(2)),
+    outputCompletionRate: Number((outputRate * 100).toFixed(1)),
+    previousOutputCompletionRate: Number((previousRate * 100).toFixed(1)),
+    progressDeviationRate: Number(((outputRate - 1) * 100).toFixed(1)),
+    budgetCost: Number(budgetCost.toFixed(2)),
+    actualCost: Number(actualCost.toFixed(2)),
+    costDeviationRate: Number((costDeviation * 100).toFixed(1)),
+    profitMargin: Number((((actualOutput - actualCost) / actualOutput) * 100).toFixed(1)),
+    receivableAmount: Number(receivableAmount.toFixed(2)),
+    collectionAmount: Number(collectionAmount.toFixed(2)),
+    collectionRate: Number((collectionRate * 100).toFixed(1)),
+    overdueReceivable,
+    qualityIssueCount,
+    safetyHazardCount,
+    legalRiskCount,
+    riskLevel:
+      outputRate < 0.75 ||
+      costDeviation > 0.07 ||
+      overdueReceivable > 0.9 ||
+      legalRiskCount > 1
+        ? "高"
+        : outputRate < 0.85 ||
+            costDeviation > 0.04 ||
+            overdueReceivable > 0.5
+          ? "中"
+          : "低",
+    history,
+  };
+});
+
+
+
+const metricAliases = [
+  ["outputCompletionRate", ["产值完成率", "完成率", "产值进度"]],
+  ["actualOutput", ["实际产值", "完成产值", "产值"]],
+  ["plannedOutput", ["计划产值"]],
+  ["newContractAmount", ["新签合同额", "新签额", "合同额", "签约额"]],
+  ["contractTargetRate", ["合同目标完成率", "合同完成率"]],
+  ["contractGrowthRate", ["合同同比增长率", "合同同比"]],
+  ["costDeviationRate", ["成本偏差率", "成本超支", "成本偏差"]],
+  ["profitMargin", ["项目利润率", "利润率"]],
+  ["collectionRate", ["回款完成率", "回款率"]],
+  ["overdueReceivable", ["逾期应收金额", "逾期金额", "回款逾期", "应收逾期"]],
+  ["qualityIssueCount", ["质量问题数", "质量问题"]],
+  ["safetyHazardCount", ["安全隐患数", "安全隐患"]],
+  ["legalRiskCount", ["法务风险数", "法务风险", "法律风险"]],
+  ["riskLevel", ["综合风险等级", "风险等级", "风险项目"]],
+];
+
+const metricByKey = Object.fromEntries(
+  metricCatalog.map((metric) => [metric.key, metric]),
+);
+
+function findMetric(question) {
+  for (const [key, aliases] of metricAliases) {
+    if (aliases.some((alias) => question.includes(alias))) return key;
+  }
+  return "outputCompletionRate";
+}
+
+function findRegion(question) {
+  return ["华东", "华南", "华北", "西部"].find((region) =>
+    question.includes(region),
+  );
+}
+
+function findProject(question) {
+  return projects.find(
+    (project) =>
+      question.includes(project.name) ||
+      question.includes(project.id) ||
+      question.includes(project.company),
+  );
+}
+
+function findIntent(question) {
+  if (/怎么(算|计算)|什么口径|定义|公式|从哪里来/.test(question)) {
+    return "definition";
+  }
+  if (/报告|汇报|总结/.test(question)) return "report";
+  if (/为什么|原因|归因|影响最大|拉低/.test(question)) {
+    return "attribution";
+  }
+  if (
+    /(同时|双重).*(回款|逾期).*(法务|法律)|(法务|法律).*(回款|逾期)/.test(
+      question,
+    )
+  ) {
+    return "risk";
+  }
+  if (/低于|高于|超过|不足|小于|大于/.test(question)) return "threshold";
+  if (/最低|最高|排名|前\d+|后\d+|哪些项目/.test(question)) {
+    return "ranking";
+  }
+  if (/多少|查询|查一下|是多少/.test(question)) return "query";
+  return "overview";
+}
+
+function metricValue(project, key) {
+  return project[key];
+}
+
+function formatValue(value, metric) {
+  if (metric.unit === "%") return `${Number(value).toFixed(1)}%`;
+  if (metric.unit === "亿元") return `${Number(value).toFixed(2)} 亿元`;
+  if (metric.unit === "个" || metric.unit === "项") {
+    return `${Number(value)}${metric.unit}`;
+  }
+  return String(value);
+}
+
+function scopeProjects(region, project) {
+  if (project) return [project];
+  if (region) return projects.filter((item) => item.region === region);
+  return projects;
+}
+
+function weightedAverage(items, key, weightKey = "plannedOutput") {
+  const totalWeight = items.reduce((sum, item) => sum + item[weightKey], 0);
+  if (!totalWeight) return 0;
+  return (
+    items.reduce((sum, item) => sum + item[key] * item[weightKey], 0) /
+    totalWeight
+  );
+}
+
+function sum(items, key) {
+  return items.reduce((total, item) => total + Number(item[key] || 0), 0);
+}
+
+function baseResult(intent, context) {
+  return {
+    intent,
+    context,
+    title: "",
+    summary: "",
+    rows: [],
+    cards: [],
+    insights: [],
+    sections: [],
+    trace: [],
+    source: "教学模拟数据 · 2026Q2",
+  };
+}
+
+function answerDefinition(metricKey, context) {
+  const metric = metricByKey[metricKey];
+  return {
+    ...baseResult("definition", context),
+    title: `${metric.name}口径说明`,
+    summary: `${metric.name} = ${metric.formula}。默认统计期为季度，数据按已授权区域和项目范围汇总。`,
+    cards: [
+      { label: "业务领域", value: metric.domain },
+      { label: "单位", value: metric.unit },
+      { label: "可分析维度", value: metric.dimensions },
+      { label: "口径负责人", value: "经营管理部（教学模拟）" },
+    ],
+    insights: [
+      "答案来自统一指标字典，而不是由模型临时猜测。",
+      "实际系统还会显示来源表、口径版本和更新时间。",
+    ],
+    trace: ["识别指标名称", "读取指标字典", "返回公式与适用范围"],
+  };
+}
+
+function answerRanking(items, metricKey, question, context) {
+  const metric = metricByKey[metricKey];
+  const ascending = /最低|后\d+|最差/.test(question);
+  const limitMatch = question.match(/(?:前|后)(\d+)/);
+  const limit = limitMatch ? Number(limitMatch[1]) : Math.min(10, items.length);
+  const rows = [...items]
+    .sort((a, b) =>
+      ascending
+        ? metricValue(a, metricKey) - metricValue(b, metricKey)
+        : metricValue(b, metricKey) - metricValue(a, metricKey),
+    )
+    .slice(0, limit)
+    .map((project, index) => ({
+      rank: index + 1,
+      project: project.name,
+      region: project.region,
+      value: metricValue(project, metricKey),
+      displayValue: formatValue(metricValue(project, metricKey), metric),
+      riskLevel: project.riskLevel,
+    }));
+
+  return {
+    ...baseResult("ranking", context),
+    title: `${context.region || "全部区域"}${metric.name}${ascending ? "低位" : "高位"}项目`,
+    summary: `共分析 ${items.length} 个项目，已按${metric.name}${ascending ? "从低到高" : "从高到低"}排列。`,
+    rows,
+    insights:
+      rows.length > 0
+        ? [
+            `${rows[0].project}位列第一，${metric.name}为${rows[0].displayValue}。`,
+            "可以继续追问该项目的成本、回款、质量和法务风险。",
+          ]
+        : ["当前范围内没有符合条件的项目。"],
+    trace: ["识别指标和区域", "读取统一指标", "按项目排序", "生成业务解释"],
+  };
+}
+
+function answerThreshold(items, metricKey, question, context) {
+  const metric = metricByKey[metricKey];
+  const numberMatch = question.match(/(\d+(?:\.\d+)?)\s*%?/);
+  const threshold = numberMatch
+    ? Number(numberMatch[1])
+    : metric.unit === "%"
+      ? 80
+      : 1;
+  const lower = /低于|不足|小于/.test(question);
+  const rows = items
+    .filter((project) =>
+      lower
+        ? metricValue(project, metricKey) < threshold
+        : metricValue(project, metricKey) > threshold,
+    )
+    .sort(
+      (a, b) =>
+        metricValue(a, metricKey) - metricValue(b, metricKey),
+    )
+    .map((project) => ({
+      project: project.name,
+      region: project.region,
+      value: metricValue(project, metricKey),
+      displayValue: formatValue(metricValue(project, metricKey), metric),
+      riskLevel: project.riskLevel,
+    }));
+
+  return {
+    ...baseResult("threshold", context),
+    title: `${metric.name}${lower ? "低于" : "高于"}${threshold}${metric.unit === "%" ? "%" : metric.unit}的项目`,
+    summary: `在 ${items.length} 个项目中找到 ${rows.length} 个符合条件的项目。`,
+    rows,
+    insights:
+      rows.length > 0
+        ? [
+            `需要优先关注 ${rows.slice(0, 3).map((row) => row.project).join("、")}。`,
+            "阈值筛选结果可以继续进入异常归因。",
+          ]
+        : ["当前范围内没有项目触发该阈值。"],
+    trace: ["识别阈值条件", "应用用户权限范围", "筛选项目", "形成风险清单"],
+  };
+}
+
+function answerAttribution(items, metricKey, context) {
+  const metric = metricByKey[metricKey];
+  const rows = [...items]
+    .map((project) => ({
+      project: project.name,
+      region: project.region,
+      value: project.outputCompletionRate,
+      change:
+        project.outputCompletionRate - project.previousOutputCompletionRate,
+      costDeviationRate: project.costDeviationRate,
+      overdueReceivable: project.overdueReceivable,
+      qualityIssueCount: project.qualityIssueCount,
+      legalRiskCount: project.legalRiskCount,
+    }))
+    .sort((a, b) => a.change - b.change)
+    .slice(0, Math.min(5, items.length));
+  const primary = rows[0];
+
+  return {
+    ...baseResult("attribution", context),
+    title: `${context.region || "全部区域"}${metric.name}变化归因`,
+    summary: `系统先比较本季度与上季度，再按项目下钻，并检查成本、回款、质量和法务因素。`,
+    rows,
+    insights: primary
+      ? [
+          `项目“${primary.project}”对下降影响最大，完成率变化${primary.change.toFixed(1)}个百分点。`,
+          `${primary.project}当前成本偏差率${primary.costDeviationRate.toFixed(1)}%，逾期应收${primary.overdueReceivable.toFixed(2)}亿元，质量问题${primary.qualityIssueCount}个。`,
+          "这些是数据层面的原因线索，最终责任判断仍需业务人员确认。",
+        ]
+      : ["当前范围内没有足够数据进行归因。"],
+    trace: [
+      "对比本季度与上季度",
+      "计算项目贡献度",
+      "检查成本与回款因素",
+      "检查质量与法务因素",
+      "生成原因线索",
+    ],
+  };
+}
+
+function answerRisk(items, context) {
+  const rows = items
+    .filter(
+      (project) =>
+        project.overdueReceivable > 0 && project.legalRiskCount > 0,
+    )
+    .sort((a, b) => b.overdueReceivable - a.overdueReceivable)
+    .map((project) => ({
+      project: project.name,
+      region: project.region,
+      overdueReceivable: project.overdueReceivable,
+      legalRiskCount: project.legalRiskCount,
+      riskLevel: project.riskLevel,
+    }));
+
+  return {
+    ...baseResult("risk", context),
+    title: "回款与法务双重风险项目",
+    summary: `系统通过统一项目编码，把财务应收数据和法务风险数据关联到同一个项目。`,
+    rows,
+    insights:
+      rows.length > 0
+        ? [
+            `${rows[0].project}逾期应收金额最高，应优先核查合同结算与法务事项。`,
+            "跨部门风险联动是统一数据平台带来的直接价值。",
+          ]
+        : ["当前范围内没有同时触发两类风险的项目。"],
+    trace: ["读取逾期应收指标", "读取法务风险指标", "按统一项目编码关联", "输出双重风险清单"],
+  };
+}
+
+function operatingCards(items) {
+  return [
+    {
+      label: "新签合同额",
+      value: `${sum(items, "newContractAmount").toFixed(1)} 亿元`,
+      tone: "positive",
+    },
+    {
+      label: "产值完成率",
+      value: `${weightedAverage(items, "outputCompletionRate").toFixed(1)}%`,
+      tone:
+        weightedAverage(items, "outputCompletionRate") < 80
+          ? "negative"
+          : "neutral",
+    },
+    {
+      label: "成本偏差率",
+      value: `${weightedAverage(items, "costDeviationRate", "budgetCost").toFixed(1)}%`,
+      tone: "warning",
+    },
+    {
+      label: "回款完成率",
+      value: `${weightedAverage(items, "collectionRate", "receivableAmount").toFixed(1)}%`,
+      tone:
+        weightedAverage(items, "collectionRate", "receivableAmount") < 75
+          ? "negative"
+          : "neutral",
+    },
+    {
+      label: "高风险项目",
+      value: `${items.filter((project) => project.riskLevel === "高").length} 个`,
+      tone: "negative",
+    },
+  ];
+}
+
+function answerOverview(items, context) {
+  const weakest = [...items].sort(
+    (a, b) => a.outputCompletionRate - b.outputCompletionRate,
+  )[0];
+  return {
+    ...baseResult("overview", context),
+    title: `${context.region || "全集团"}经营概览`,
+    summary: `系统汇总合同、产值、成本、回款和风险指标，形成当前经营概览。`,
+    cards: operatingCards(items),
+    rows: [...items]
+      .sort((a, b) => a.outputCompletionRate - b.outputCompletionRate)
+      .slice(0, 5)
+      .map((project) => ({
+        project: project.name,
+        region: project.region,
+        value: project.outputCompletionRate,
+        displayValue: `${project.outputCompletionRate.toFixed(1)}%`,
+        costDeviationRate: project.costDeviationRate,
+        collectionRate: project.collectionRate,
+        riskLevel: project.riskLevel,
+      })),
+    insights: weakest
+      ? [
+          `${weakest.name}产值完成率最低，为${weakest.outputCompletionRate.toFixed(1)}%。`,
+          "建议继续追问低完成率项目的成本、回款和质量风险。",
+        ]
+      : [],
+    trace: ["汇总核心经营指标", "识别异常项目", "生成管理提示"],
+  };
+}
+
+function answerReport(items, context) {
+  const overview = answerOverview(items, context);
+  const highRisk = items
+    .filter((project) => project.riskLevel === "高")
+    .map((project) => project.name);
+  const lowOutput = [...items]
+    .sort((a, b) => a.outputCompletionRate - b.outputCompletionRate)
+    .slice(0, 3);
+
+  return {
+    ...baseResult("report", context),
+    title: `${context.region || "全集团"}2026 年第二季度经营分析报告`,
+    summary: "报告由统一指标数据自动汇总，结论需要业务负责人复核后发布。",
+    cards: overview.cards,
+    sections: [
+      {
+        title: "总体结论",
+        content: `${context.region || "全集团"}共分析 ${items.length} 个项目。产值、成本和回款指标已按统一口径汇总。`,
+      },
+      {
+        title: "合同与产值",
+        content: `新签合同额 ${sum(items, "newContractAmount").toFixed(1)} 亿元，产值完成率 ${weightedAverage(items, "outputCompletionRate").toFixed(1)}%。`,
+      },
+      {
+        title: "成本与回款",
+        content: `成本偏差率 ${weightedAverage(items, "costDeviationRate", "budgetCost").toFixed(1)}%，回款完成率 ${weightedAverage(items, "collectionRate", "receivableAmount").toFixed(1)}%。`,
+      },
+      {
+        title: "重点项目",
+        content: `低完成率项目为 ${lowOutput.map((project) => `${project.name}（${project.outputCompletionRate}%）`).join("、")}。`,
+      },
+      {
+        title: "风险提示",
+        content:
+          highRisk.length > 0
+            ? `高风险项目包括 ${highRisk.join("、")}。`
+            : "当前范围内没有高风险项目。",
+      },
+      {
+        title: "建议动作",
+        content: "优先复核低完成率项目的计划调整、成本偏差、逾期应收及质量安全问题。",
+      },
+    ],
+    insights: [
+      "报告中的事实数据来自统一指标，建议动作来自预设管理规则。",
+      "实际系统中，报告发布前仍需数据负责人和业务负责人确认。",
+    ],
+    trace: ["生成报告提纲", "查询多类经营指标", "识别异常项目", "形成报告初稿"],
+  };
+}
+
+function answerQuery(items, metricKey, context) {
+  const metric = metricByKey[metricKey];
+  const aggregate =
+    metric.unit === "%"
+      ? weightedAverage(items, metricKey)
+      : sum(items, metricKey);
+
+  return {
+    ...baseResult("query", context),
+    title: `${context.region || context.project || "全部范围"}${metric.name}`,
+    summary: `${metric.name}为 ${formatValue(aggregate, metric)}。`,
+    cards: [
+      { label: metric.name, value: formatValue(aggregate, metric) },
+      { label: "统计范围", value: context.region || context.project || "全部项目" },
+      { label: "统计期间", value: "2026Q2" },
+      { label: "数据状态", value: "教学模拟数据" },
+    ],
+    rows: items.map((project) => ({
+      project: project.name,
+      region: project.region,
+      value: metricValue(project, metricKey),
+      displayValue: formatValue(metricValue(project, metricKey), metric),
+      riskLevel: project.riskLevel,
+    })),
+    insights: ["结果来自统一指标口径，可继续按项目排名或进行异常归因。"],
+    trace: ["识别指标", "识别分析范围", "调用指标服务", "返回查询结果"],
+  };
+}
+
+function answerQuestion(rawQuestion) {
+  const question = String(rawQuestion || "").trim();
+  const region = findRegion(question);
+  const project = findProject(question);
+  const metric = findMetric(question);
+  const intent = findIntent(question);
+  const context = {
+    region,
+    project: project?.name,
+    metric,
+    period: quarters.at(-1),
+  };
+  const items = scopeProjects(region, project);
+
+  if (intent === "definition") return answerDefinition(metric, context);
+  if (intent === "report") return answerReport(items, context);
+  if (intent === "attribution") return answerAttribution(items, metric, context);
+  if (intent === "risk") return answerRisk(items, context);
+  if (intent === "threshold") {
+    return answerThreshold(items, metric, question, context);
+  }
+  if (intent === "ranking") return answerRanking(items, metric, question, context);
+  if (intent === "query") return answerQuery(items, metric, context);
+  return answerOverview(items, context);
+}
+
+function buildProcessingStages(result) {
+  const scope = result.context.region || result.context.project || "全部项目";
+  const commonStart = [
+    {
+      title: "理解业务问题",
+      detail: `识别分析范围：${scope}；识别任务：${result.title || "经营分析"}`,
+    },
+    {
+      title: "检查指标资源",
+      detail: "从统一指标目录中确认指标口径、统计期间和可分析维度",
+    },
+    {
+      title: "校验数据权限",
+      detail: "只读取当前教学场景允许访问的区域和项目数据",
+    },
+  ];
+
+  const intentStages = {
+    attribution: [
+      {
+        title: "整合项目数据",
+        detail: "关联项目主数据、计划产值、实际产值和上季度对比数据",
+      },
+      {
+        title: "检查关联风险",
+        detail: "继续整合成本、回款、质量、安全和法务指标",
+      },
+      {
+        title: "计算变化贡献",
+        detail: "按项目下钻，判断哪些项目对整体下降影响最大",
+      },
+    ],
+    report: [
+      {
+        title: "整合经营数据",
+        detail: "汇总合同、计划产值、实际产值、成本、回款和风险数据",
+      },
+      {
+        title: "识别重点问题",
+        detail: "查找低完成率、高成本偏差和高回款风险项目",
+      },
+      {
+        title: "组织报告结构",
+        detail: "按总体结论、重点项目、风险提示和管理建议生成报告",
+      },
+    ],
+    risk: [
+      {
+        title: "整合跨部门数据",
+        detail: "通过统一项目编码关联财务应收数据和法务风险数据",
+      },
+      {
+        title: "筛选风险交集",
+        detail: "找出同时存在回款逾期和法务事项的项目",
+      },
+    ],
+    ranking: [
+      {
+        title: "整合项目指标",
+        detail: "读取项目主数据和对应的统一经营指标",
+      },
+      {
+        title: "执行比较排序",
+        detail: "按用户要求从高到低或从低到高排列项目",
+      },
+    ],
+    threshold: [
+      {
+        title: "整合项目指标",
+        detail: "读取项目主数据及相关统一指标结果",
+      },
+      {
+        title: "执行条件筛选",
+        detail: "按照用户给出的高于或低于条件筛选异常项目",
+      },
+    ],
+    definition: [
+      {
+        title: "读取指标字典",
+        detail: "查找指标公式、业务含义、统计范围和可分析维度",
+      },
+    ],
+    query: [
+      {
+        title: "整合查询数据",
+        detail: "按区域、项目和时间范围读取统一指标结果",
+      },
+    ],
+    overview: [
+      {
+        title: "整合经营数据",
+        detail: "汇总合同、产值、成本、回款和风险类指标",
+      },
+      {
+        title: "识别经营异常",
+        detail: "比较项目表现并定位需要优先关注的对象",
+      },
+    ],
+  };
+
+  return [
+    ...commonStart,
+    ...(intentStages[result.intent] || intentStages.overview),
+    {
+      title: "生成分析结果",
+      detail: "将数据事实、原因线索和管理建议组织成通俗答案",
+    },
+  ];
+}
+
+
+
+
+const intentNames = {
+  definition: "指标口径",
+  report: "经营报告",
+  attribution: "异常归因",
+  risk: "风险联动",
+  threshold: "条件筛选",
+  ranking: "项目排名",
+  query: "指标查询",
+  overview: "经营概览",
+};
+
+const rowLabels = {
+  rank: "排名",
+  project: "项目",
+  region: "区域",
+  displayValue: "指标值",
+  value: "原始值",
+  riskLevel: "风险等级",
+  change: "变化（百分点）",
+  costDeviationRate: "成本偏差率",
+  overdueReceivable: "逾期应收（亿元）",
+  qualityIssueCount: "质量问题",
+  legalRiskCount: "法务风险",
+  collectionRate: "回款完成率",
+};
+
+const views = [...document.querySelectorAll(".view")];
+const navItems = [...document.querySelectorAll(".nav-item")];
+
+function switchView(name) {
+  views.forEach((view) =>
+    view.classList.toggle("is-active", view.id === `view-${name}`),
+  );
+  navItems.forEach((item) =>
+    item.classList.toggle("is-active", item.dataset.view === name),
+  );
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+navItems.forEach((item) =>
+  item.addEventListener("click", () => switchView(item.dataset.view)),
+);
+
+document.querySelectorAll("[data-jump]").forEach((button) =>
+  button.addEventListener("click", () => switchView(button.dataset.jump)),
+);
+
+let metricSearchText = "";
+let activeProcess = "";
+
+function renderProcessFilters() {
+  const counts = metricCatalog.reduce((result, metric) => {
+    result[metric.process] = (result[metric.process] || 0) + 1;
+    return result;
+  }, {});
+  const processes = Object.keys(counts).sort((a, b) =>
+    a.localeCompare(b, "zh-CN"),
+  );
+  document.querySelector("#process-filter").innerHTML = [
+    `<button class="process-filter-item ${activeProcess === "" ? "is-active" : ""}" data-process="">
+      <span>全部流程</span><b>${metricCatalog.length}</b>
+    </button>`,
+    ...processes.map(
+      (process) => `
+        <button class="process-filter-item ${activeProcess === process ? "is-active" : ""}" data-process="${escapeHtml(process)}">
+          <span>${escapeHtml(process.replace(/^\d+\s*/, ""))}</span><b>${counts[process]}</b>
+        </button>
+      `,
+    ),
+  ].join("");
+
+  document.querySelectorAll("[data-process]").forEach((button) =>
+    button.addEventListener("click", () => {
+      activeProcess = button.dataset.process;
+      renderProcessFilters();
+      renderMetrics();
+    }),
+  );
+}
+
+function renderMetrics() {
+  const normalized = metricSearchText.trim().toLowerCase();
+  const rows = metricCatalog.filter((metric) =>
+    (!activeProcess || metric.process === activeProcess) &&
+    `${metric.name}${metric.process}${metric.domain}${metric.formula}${metric.dimensions}`
+      .toLowerCase()
+      .includes(normalized),
+  );
+  document.querySelector("#metric-table-body").innerHTML = rows
+    .map(
+      (metric) => `
+        <tr>
+          <td><strong>${metric.name}</strong></td>
+          <td><span class="process-chip">${metric.process.replace(/^\d+\s*/, "")}</span></td>
+          <td><span class="domain-chip">${metric.domain}</span></td>
+          <td>${metric.formula}</td>
+          <td>${metric.unit}</td>
+          <td>${metric.dimensions}</td>
+          <td><span class="status-chip">已同步</span></td>
+        </tr>
+      `,
+    )
+    .join("");
+}
+
+renderProcessFilters();
+renderMetrics();
+
+document
+  .querySelector("#metric-search")
+  .addEventListener("input", (event) => {
+    metricSearchText = event.target.value;
+    renderMetrics();
+  });
+
+document.querySelector("#sync-metrics").addEventListener("click", () => {
+  const state = document.querySelector("#sync-state");
+  state.textContent = "正在同步指标资源…";
+  window.setTimeout(() => {
+    state.textContent = `${metricCatalog.length} 个指标已同步`;
+  }, 700);
+});
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function renderRisk(value) {
+  if (!value) return "";
+  const className = value === "高" ? "high" : value === "中" ? "medium" : "low";
+  return `<span class="risk-chip ${className}">${escapeHtml(value)}</span>`;
+}
+
+function cellValue(key, value) {
+  if (key === "riskLevel") return renderRisk(value);
+  if (key === "change" || key === "costDeviationRate" || key === "collectionRate") {
+    return `${Number(value).toFixed(1)}%`;
+  }
+  if (key === "overdueReceivable") return Number(value).toFixed(2);
+  return escapeHtml(value);
+}
+
+function renderAnswerTable(rows) {
+  if (!rows?.length) return "";
+  const priority = [
+    "rank",
+    "project",
+    "region",
+    "displayValue",
+    "change",
+    "costDeviationRate",
+    "collectionRate",
+    "overdueReceivable",
+    "qualityIssueCount",
+    "legalRiskCount",
+    "riskLevel",
+  ];
+  const keys = priority.filter((key) =>
+    rows.some((row) => row[key] !== undefined),
+  );
+  return `
+    <div class="answer-table-wrap">
+      <table class="data-table answer-table">
+        <thead><tr>${keys.map((key) => `<th>${rowLabels[key]}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${rows
+            .map(
+              (row) =>
+                `<tr>${keys.map((key) => `<td>${cellValue(key, row[key])}</td>`).join("")}</tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderResult(result) {
+  const cards = result.cards?.length
+    ? `<div class="answer-cards">${result.cards
+        .map(
+          (card) =>
+            `<div class="answer-card"><span>${escapeHtml(card.label)}</span><strong>${escapeHtml(card.value)}</strong></div>`,
+        )
+        .join("")}</div>`
+    : "";
+  const sections = result.sections?.length
+    ? `<div class="report-sections">${result.sections
+        .map(
+          (section) =>
+            `<div class="report-section"><strong>${escapeHtml(section.title)}</strong><p>${escapeHtml(section.content)}</p></div>`,
+        )
+        .join("")}</div>`
+    : "";
+  const insights = result.insights?.length
+    ? `<ul class="insight-list">${result.insights
+        .map((insight) => `<li>${escapeHtml(insight)}</li>`)
+        .join("")}</ul>`
+    : "";
+
+  return `
+    <div class="answer-header">
+      <h3>${escapeHtml(result.title)}</h3>
+      <p>${escapeHtml(result.summary)}</p>
+    </div>
+    ${cards}
+    ${renderAnswerTable(result.rows)}
+    ${sections}
+    ${insights}
+    <div class="answer-source">${escapeHtml(result.source)} · 结果仅用于教学演示</div>
+  `;
+}
+
+function updateTrace(result) {
+  document.querySelector("#intent-label").textContent =
+    intentNames[result.intent] || "经营分析";
+  document.querySelector("#trace-list").innerHTML = result.trace
+    .map((step) => `<li class="is-done">${escapeHtml(step)}</li>`)
+    .join("");
+}
+
+function delay(milliseconds) {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
+
+function renderProcessingMessage(id, stages) {
+  return `
+    <div class="message assistant-message processing-message" id="${id}">
+      <div class="avatar">AI</div>
+      <div class="message-body">
+        <div class="processing-heading">
+          <div>
+            <strong>正在整合数据并生成分析</strong>
+            <span>系统会先处理数据，再返回结果</span>
+          </div>
+          <span class="thinking-indicator"><i></i><i></i><i></i></span>
+        </div>
+        <div class="processing-stages">
+          ${stages
+            .map(
+              (stage, index) => `
+                <div class="processing-stage is-waiting" data-stage="${index}">
+                  <span class="stage-state">${String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <strong>${escapeHtml(stage.title)}</strong>
+                    <p>${escapeHtml(stage.detail)}</p>
+                  </div>
+                </div>
+              `,
+            )
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateLiveTrace(stages, activeIndex) {
+  document.querySelector("#intent-label").textContent = "数据处理中";
+  document.querySelector("#trace-list").innerHTML = stages
+    .map((stage, index) => {
+      const className =
+        index < activeIndex
+          ? "is-done"
+          : index === activeIndex
+            ? "is-running"
+            : "is-pending";
+      return `<li class="${className}">${escapeHtml(stage.title)}</li>`;
+    })
+    .join("");
+}
+
+let isProcessing = false;
+
+async function appendQuestion(question) {
+  if (isProcessing) return;
+  isProcessing = true;
+  const stream = document.querySelector("#chat-stream");
+  const input = document.querySelector("#question-input");
+  const sendButton = document.querySelector(".send-button");
+  input.disabled = true;
+  sendButton.disabled = true;
+  sendButton.textContent = "分析中";
+
+  stream.insertAdjacentHTML(
+    "beforeend",
+    `<div class="message user-message"><div class="message-body"><p>${escapeHtml(question)}</p></div></div>`,
+  );
+
+  const result = answerQuestion(question);
+  const stages = buildProcessingStages(result);
+  const processId = `processing-${Date.now()}`;
+  stream.insertAdjacentHTML(
+    "beforeend",
+    renderProcessingMessage(processId, stages),
+  );
+  stream.scrollTop = stream.scrollHeight;
+
+  for (let index = 0; index < stages.length; index += 1) {
+    const processElement = document.querySelector(`#${processId}`);
+    const current = processElement?.querySelector(`[data-stage="${index}"]`);
+    const previous = processElement?.querySelector(
+      `[data-stage="${index - 1}"]`,
+    );
+    previous?.classList.remove("is-running");
+    previous?.classList.add("is-done");
+    current?.classList.remove("is-waiting");
+    current?.classList.add("is-running");
+    updateLiveTrace(stages, index);
+    stream.scrollTop = stream.scrollHeight;
+    await delay(index === 0 ? 950 : 820);
+  }
+
+  const finalStage = document
+    .querySelector(`#${processId}`)
+    ?.querySelector(`[data-stage="${stages.length - 1}"]`);
+  finalStage?.classList.remove("is-running");
+  finalStage?.classList.add("is-done");
+  await delay(450);
+  document.querySelector(`#${processId}`)?.remove();
+
+  stream.insertAdjacentHTML(
+    "beforeend",
+    `<div class="message assistant-message">
+      <div class="avatar">AI</div>
+      <div class="message-body">${renderResult(result)}</div>
+    </div>`,
+  );
+  updateTrace(result);
+  stream.scrollTop = stream.scrollHeight;
+  input.disabled = false;
+  sendButton.disabled = false;
+  sendButton.textContent = "发送";
+  input.focus();
+  isProcessing = false;
+}
+
+document.querySelector("#question-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#question-input");
+  const question = input.value.trim();
+  if (!question) return;
+  input.value = "";
+  void appendQuestion(question);
+});
+
+document.querySelector("#question-input").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    document.querySelector("#question-form").requestSubmit();
+  }
+});
+
+document.querySelectorAll("[data-question]").forEach((button) =>
+  button.addEventListener("click", () => {
+    void appendQuestion(button.dataset.question);
+  }),
+);
+
+document.querySelector("#clear-chat").addEventListener("click", () => {
+  if (isProcessing) return;
+  document.querySelector("#chat-stream").innerHTML = `
+    <div class="message assistant-message">
+      <div class="avatar">AI</div>
+      <div class="message-body">
+        <strong>经营分析助手</strong>
+        <p>对话已清空。你可以继续自由提问。</p>
+      </div>
+    </div>
+  `;
+  document.querySelector("#intent-label").textContent = "等待提问";
+  document.querySelector("#trace-list").innerHTML = `
+    <li class="is-pending">识别用户问题</li>
+    <li class="is-pending">调用统一指标</li>
+    <li class="is-pending">返回分析结果</li>
+  `;
+});
+
+function sum(items, key) {
+  return items.reduce((total, item) => total + Number(item[key] || 0), 0);
+}
+
+function weightedAverage(items, key, weightKey = "plannedOutput") {
+  const weight = sum(items, weightKey);
+  return weight
+    ? items.reduce((total, item) => total + item[key] * item[weightKey], 0) /
+        weight
+    : 0;
+}
+
+function dashboardCards(items) {
+  return [
+    {
+      label: "新签合同额",
+      value: `${sum(items, "newContractAmount").toFixed(1)} 亿元`,
+      tone: "positive",
+    },
+    {
+      label: "产值完成率",
+      value: `${weightedAverage(items, "outputCompletionRate").toFixed(1)}%`,
+      tone: weightedAverage(items, "outputCompletionRate") < 80 ? "negative" : "",
+    },
+    {
+      label: "成本偏差率",
+      value: `${weightedAverage(items, "costDeviationRate", "budgetCost").toFixed(1)}%`,
+      tone: "warning",
+    },
+    {
+      label: "回款完成率",
+      value: `${weightedAverage(items, "collectionRate", "receivableAmount").toFixed(1)}%`,
+      tone: "warning",
+    },
+    {
+      label: "高风险项目",
+      value: `${items.filter((item) => item.riskLevel === "高").length} 个`,
+      tone: "negative",
+    },
+  ];
+}
+
+function renderDashboard(region = "") {
+  const items = region
+    ? projects.filter((project) => project.region === region)
+    : projects;
+  const cards = dashboardCards(items);
+  const ranked = [...items].sort(
+    (a, b) => a.outputCompletionRate - b.outputCompletionRate,
+  );
+  const highRisk = [...items].sort((a, b) => {
+    const riskScore = { 高: 3, 中: 2, 低: 1 };
+    return riskScore[b.riskLevel] - riskScore[a.riskLevel];
+  });
+
+  document.querySelector("#dashboard-content").innerHTML = `
+    <div class="kpi-strip">
+      ${cards
+        .map(
+          (card) =>
+            `<div class="kpi-item ${card.tone}"><span>${card.label}</span><strong>${card.value}</strong></div>`,
+        )
+        .join("")}
+    </div>
+    <div class="dashboard-grid">
+      <section class="dashboard-section">
+        <h2>项目产值完成率</h2>
+        <div class="bar-list">
+          ${ranked
+            .map((project) => {
+              const tone =
+                project.outputCompletionRate < 75
+                  ? "negative"
+                  : project.outputCompletionRate < 85
+                    ? "warning"
+                    : "";
+              return `
+                <div class="bar-row">
+                  <span>${escapeHtml(project.name)}</span>
+                  <div class="bar-track"><div class="bar-fill ${tone}" style="width:${Math.min(100, project.outputCompletionRate)}%"></div></div>
+                  <strong>${project.outputCompletionRate.toFixed(1)}%</strong>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </section>
+      <section class="dashboard-section">
+        <h2>重点风险项目</h2>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead><tr><th>项目</th><th>成本偏差</th><th>逾期应收</th><th>风险</th></tr></thead>
+            <tbody>
+              ${highRisk
+                .slice(0, 8)
+                .map(
+                  (project) => `
+                    <tr>
+                      <td>${escapeHtml(project.name)}</td>
+                      <td>${project.costDeviationRate.toFixed(1)}%</td>
+                      <td>${project.overdueReceivable.toFixed(2)} 亿</td>
+                      <td>${renderRisk(project.riskLevel)}</td>
+                    </tr>
+                  `,
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+renderDashboard();
+
+document
+  .querySelector("#dashboard-region")
+  .addEventListener("change", (event) => renderDashboard(event.target.value));
+
+</script>
+  </body>
+</html>
